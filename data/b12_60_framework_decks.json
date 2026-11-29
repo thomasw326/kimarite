@@ -410,7 +410,7 @@
     {
       "id": "09",
       "identity": "Deep-grip selection surgeon",
-      "starting_kimarite": "Uwatenage",
+      "starting_kimarite": "Shitatehineri",
       "base": [
         "Uwatenage",
         "Shitatenage",
@@ -432,7 +432,7 @@
         "Power Water",
         "Meguri",
         "Inashi",
-        "Chiri-chozu",
+        "Ankogata",
         "Sonkyo",
         "Salt Throw",
         "Henka",
@@ -442,25 +442,25 @@
         "Shikiri"
       ],
       "duplicates": [
-        "Uwatenage",
-        "Shitatenage",
-        "Uwate",
+        "Shitatehineri",
+        "Gain Right Grip",
         "Shitate",
-        "Attempt Deep Outside Grip",
         "Attempt Deep Inside Grip",
         "Morozashi",
+        "Maesabaki",
+        "Read the Move",
+        "Inashi",
+        "Sidestep",
+        "Yori",
         "Gain Left Grip",
-        "Gain Right Grip",
-        "Power Water",
-        "Meguri",
-        "Sonkyo"
+        "Uwate"
       ],
       "style_proxy": "The Specialist"
     },
     {
       "id": "10",
       "identity": "Net hand-advantage finisher",
-      "starting_kimarite": "Katasukashi",
+      "starting_kimarite": "Sukuinage",
       "base": [
         "Katasukashi",
         "Sukuinage",
@@ -473,10 +473,10 @@
         "Stare Down",
         "Ottsuke",
         "Maesabaki",
-        "Nekodamashi",
+        "Explosive Step — Fumikomi",
         "Inashi",
         "Shikiri",
-        "Mawashi Reversal",
+        "Sidestep",
         "Tsuki",
         "Oshi",
         "Tsuppari",
@@ -487,23 +487,23 @@
         "Give Ground",
         "Henka",
         "Pull",
-        "Harite",
-        "Nodowa",
-        "Driving Force — Power Payoff"
+        "Shove",
+        "Reset to Neutral",
+        "Spin Away"
       ],
       "duplicates": [
-        "Katasukashi",
+        "Sidestep",
+        "Spin Away",
         "Sukuinage",
-        "Meguri",
-        "Power Water",
         "Read the Move",
-        "Stare Down",
         "Ottsuke",
-        "Maesabaki",
+        "Meguri",
         "Inashi",
-        "Mawashi Reversal",
-        "Harite",
-        "Shikiri"
+        "Henka",
+        "Shove",
+        "Give Ground",
+        "Katasukashi",
+        "Maesabaki"
       ],
       "style_proxy": "The Specialist"
     },
@@ -1831,7 +1831,7 @@
         "Read the Move",
         "Nekodamashi",
         "Chiri-chozu",
-        "Power Water",
+        "Pull",
         "Meguri",
         "Inashi",
         "Sonkyo",
@@ -1842,17 +1842,17 @@
         "Hold Position"
       ],
       "duplicates": [
+        "Shitatedashinage",
         "Gain Right Grip",
         "Shitate",
         "Attempt Deep Inside Grip",
-        "Shitatehineri",
-        "Hold Position",
-        "Shitatedashinage",
-        "Uwatenage",
-        "Gain Left Grip",
-        "Attempt Deep Outside Grip",
-        "Uwate",
         "Nekodamashi",
+        "Pull",
+        "Sidestep",
+        "Yori",
+        "Maesabaki",
+        "Hold Position",
+        "Shitatehineri",
         "Meguri"
       ],
       "style_proxy": "The Technician"
@@ -2110,7 +2110,7 @@
     {
       "id": "43",
       "identity": "Unstable technical combo",
-      "starting_kimarite": "Tsukiotoshi",
+      "starting_kimarite": "Kirikaeshi",
       "base": [
         "Tsukiotoshi",
         "Kirikaeshi",
@@ -2142,18 +2142,18 @@
         "Hakkeyoi!"
       ],
       "duplicates": [
-        "Tsukiotoshi",
         "Kirikaeshi",
-        "Pull",
-        "Nekodamashi",
-        "Hazuoshi",
-        "Ottsuke",
-        "Maesabaki",
-        "Read the Move",
         "Inashi",
+        "Pull",
+        "Get Underneath",
+        "Sidestep",
+        "Ottsuke",
+        "Hazuoshi",
+        "Read the Move",
+        "Henka",
         "Meguri",
-        "Power Water",
-        "Hakkeyoi!"
+        "Kotenage",
+        "Nekodamashi"
       ],
       "style_proxy": "Mawashi Specialist"
     },
