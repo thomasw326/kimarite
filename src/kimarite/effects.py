@@ -791,13 +791,16 @@ def _sidestep(
     )
     add_temporary(state, side, card, phase="exchange")
 
+DRIVING_FORCE_POWER_THRESHOLD = 8
+
+
 def _driving_force(state: BoutState, side: Side, card: Card, context: EffectContext) -> None:
     mode = context.choice("mode")
     if mode not in ("power_payoff", "draw"):
-        raise ChoiceRequired(card.name, "mode", ["power_payoff", "draw"] if state.fighter(side).power >= 7 else ["draw"])
+        raise ChoiceRequired(card.name, "mode", ["power_payoff", "draw"] if state.fighter(side).power >= DRIVING_FORCE_POWER_THRESHOLD else ["draw"])
     if mode == "power_payoff":
-        if state.fighter(side).power < 7:
-            raise IllegalPlay("Driving Force requires Power 7+ for its Push payoff.")
+        if state.fighter(side).power < DRIVING_FORCE_POWER_THRESHOLD:
+            raise IllegalPlay(f"Driving Force requires Power {DRIVING_FORCE_POWER_THRESHOLD}+ for its Push payoff.")
         gain_push(state, side, 1)
         if state.winner is None:
             gain_momentum(state, side, 1)
