@@ -722,7 +722,7 @@
         "Shove",
         "Morotezuki",
         "Power Water",
-        "Mawashi Reversal",
+        "Shikiri",
         "Hazuoshi",
         "Kachiage",
         "Nodowa",
@@ -742,18 +742,18 @@
         "Hakkeyoi!"
       ],
       "duplicates": [
-        "Tsukidashi",
-        "Tsukitaoshi",
+        "Morotezuki",
         "Oshi",
         "Tsuki",
         "Tsuppari",
         "Shove",
-        "Morotezuki",
-        "Power Water",
-        "Mawashi Reversal",
-        "Kachiage",
+        "Tsukidashi",
         "Hakkeyoi!",
-        "Hazuoshi"
+        "Shikiri",
+        "Power Water",
+        "Deashi",
+        "Driving Force — Power Payoff",
+        "Tsukitaoshi"
       ],
       "style_proxy": "Heavy Hitter"
     },
@@ -2610,13 +2610,13 @@
     {
       "id": "53",
       "identity": "Opponent-fatigue predator",
-      "starting_kimarite": "Tottari",
+      "starting_kimarite": "Kimetaoshi",
       "base": [
         "Tottari",
         "Hatakikomi",
-        "Kotenage",
+        "Hazuoshi",
         "Oshitaoshi",
-        "Tsukitaoshi",
+        "Kimedashi",
         "Harite",
         "Nodowa",
         "Ankogata",
@@ -2642,18 +2642,18 @@
         "Kimetaoshi"
       ],
       "duplicates": [
-        "Tottari",
+        "Kimetaoshi",
         "Harite",
+        "Kachiage",
+        "Ankogata",
         "Nodowa",
         "Ottsuke",
-        "Maesabaki",
         "Kannuki",
-        "Shikiri",
-        "Meguri",
-        "Ankogata",
-        "Kachiage",
-        "Salt Throw",
-        "Kubinage"
+        "Maesabaki",
+        "Kubinage",
+        "Hazuoshi",
+        "Hold Position",
+        "Shikiri"
       ],
       "style_proxy": "Disruptor"
     },
