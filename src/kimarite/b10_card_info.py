@@ -1,6 +1,6 @@
 """Engine-audited B10 card text for the human interface; no mechanics are changed."""
 CARD_TEXT = {
-    "Driving Force — Power Payoff": {"timing":"Exchange / Tachiai","effect":"Exchange: choose to draw 1, or with Power at least 7 gain 1 Push and 1 Momentum.","status":"verified"},
+    "Driving Force — Power Payoff": {"timing":"Exchange / Tachiai","effect":"Exchange: choose to draw 1, or with Power at least 8 gain 1 Push and 1 Momentum.","status":"verified"},
     "Crushing Pressure — Power Crusher": {"timing":"Exchange / Tachiai","effect":"Exchange: choose to draw 1, or with Power at least 7 and a Power advantage of at least 3 gain 1 Momentum and make opponent lose 1 Power.","status":"verified"},
     "Uwate": {"timing":"Exchange / Tachiai","effect":"Exchange: improve Left Grip; look at cards equal to total Grip and choose one. If Left Grip was Deep before play, play the selected eligible card for free; otherwise keep it.","status":"verified"},
     "Ottsuke": {"timing":"Exchange / Tachiai","effect":"Exchange: reduce one opposing Grip level; gain 1 Momentum. Temporary: prevent opponent from establishing or improving Grip until your next turn.","status":"verified"},
