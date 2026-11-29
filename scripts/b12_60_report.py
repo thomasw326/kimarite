@@ -47,7 +47,7 @@ def main():
     p.add_argument("--output-dir", default="artifacts/b12_report")
     p.add_argument("--repetitions", type=int, default=1)
     p.add_argument("--allow-partial", action="store_true")
-    p.add_argument("--mode", choices=["base28", "max40"], default=None)
+    p.add_argument("--mode", choices=["base28", "mid32", "max40"], default=None)
     args = p.parse_args()
     output = Path(args.output_dir)
     files = sorted(Path(args.input_root).rglob("bouts_*.jsonl"))
@@ -237,8 +237,10 @@ def main():
     # Tachiai/top/Exchange counterparts are conditioned on the card's presence
     # in the deck; these are associations, not randomized treatments.
     compare_rows = []
-    for report_mode in ("base28", "max40", "combined"):
-        modes = ("base28", "max40") if report_mode == "combined" else (report_mode,)
+    report_modes = tuple(m for m in ("base28", "mid32", "max40")
+                         if m in seen_global_ids)
+    for report_mode in (*report_modes, "combined"):
+        modes = report_modes if report_mode == "combined" else (report_mode,)
         total = {
             key: sum(all_fighters[m][key] for m in modes)
             for key in ("wins", "bouts")
@@ -401,7 +403,7 @@ def main():
                          "failed": status[(mode, "failed")],
                          "frameworks": len({fr for m, fr in framework if m == mode}),
                          "distinct_pairs": len({pair for m, pair, _ in pair_directions if m == mode})}
-                  for mode in ("base28", "max40")},
+                  for mode in ("base28", "mid32", "max40") if mode in seen_global_ids},
         "win_sources": [{"mode": mode, "source": source, "method": method_name, "finishes": n}
                         for (mode, source, method_name), n in sorted(all_win_methods.items())],
         "errors": errors,
