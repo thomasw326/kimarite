@@ -237,8 +237,8 @@ def main():
     # Tachiai/top/Exchange counterparts are conditioned on the card's presence
     # in the deck; these are associations, not randomized treatments.
     compare_rows = []
-    report_modes = tuple(m for m in ("base28", "mid32", "max40")
-                         if m in seen_global_ids)
+    # Preserve legacy empty base28/max40 rows for existing consumers.
+    report_modes = ("base28", "mid32", "max40") if "mid32" in seen_global_ids else ("base28", "max40")
     for report_mode in (*report_modes, "combined"):
         modes = report_modes if report_mode == "combined" else (report_mode,)
         total = {
@@ -403,7 +403,7 @@ def main():
                          "failed": status[(mode, "failed")],
                          "frameworks": len({fr for m, fr in framework if m == mode}),
                          "distinct_pairs": len({pair for m, pair, _ in pair_directions if m == mode})}
-                  for mode in ("base28", "mid32", "max40") if mode in seen_global_ids},
+                  for mode in report_modes},
         "win_sources": [{"mode": mode, "source": source, "method": method_name, "finishes": n}
                         for (mode, source, method_name), n in sorted(all_win_methods.items())],
         "errors": errors,
