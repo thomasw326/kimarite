@@ -183,7 +183,7 @@ def test_b7_use_the_tawara_searches_kimarite_into_hand_not_zone():
 
 
 def test_b7_driving_force_nerf_is_one_push_one_momentum():
-    s = new_state("Driving Force — Power Payoff", power=7)
+    s = new_state("Driving Force — Power Payoff", power=8)
     play_card(s, Side.A, s.fighter_a.hand[0],
               context=EffectContext(choices={"mode": "power_payoff"}))
     assert (s.position, s.momentum) == (1, 1)

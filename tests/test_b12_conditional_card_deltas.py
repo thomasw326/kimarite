@@ -5,8 +5,11 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
 
-def test_six_card_deltas(tmp_path):
+
+@pytest.mark.parametrize("mode", ["max40", "mid32"])
+def test_six_card_deltas(tmp_path, mode):
     records = []
     # Card X included in A, absent in B. Opening assignments differ.
     # Two X-prepared bouts, two X-top-deck bouts, two neither.
@@ -27,7 +30,7 @@ def test_six_card_deltas(tmp_path):
                                "grip", "foe_grip", "hand", "draw_pile", "foe_draw_pile",
                                "discard", "foe_discard", "plays_remaining"), 0)
         records.append(dict(
-            mode="max40", global_id=i, source_sha256="fixture", pair_id=i,
+            mode=mode, global_id=i, source_sha256="fixture", pair_id=i,
             repetition=0, framework_a="01", framework_b="02",
             error=None, winner_side="A" if won else "B", win_method="Power",
             win_source="power", winning_kimarite_origin=None, turns=1,
@@ -44,7 +47,7 @@ def test_six_card_deltas(tmp_path):
                     "--output-dir", str(out), "--allow-partial"], check=True)
     with (out / "card_six_deltas.csv").open() as f:
         rows = list(csv.DictReader(f))
-    row = next(r for r in rows if r["mode"] == "max40" and r["card"] == "X")
+    row = next(r for r in rows if r["mode"] == mode and r["card"] == "X")
     assert float(row["played_delta_pp"]) == 33.333
     assert float(row["non_tachiai_played_delta_pp"]) == 0
     assert float(row["non_top_deck_played_delta_pp"]) == 100

@@ -1,6 +1,6 @@
 """B12: source-locked 60 decks, 15 existing style AIs x four frameworks.
 
-The 28-base and 40-maximum modes use the same 60 frameworks. Seeds and pair
+The 28-base, 32-card and 40-maximum modes use the same 60 frameworks. Seeds and pair
 indices are independent of shard count; every unordered pairing is mirrored.
 Raw bout JSONL is the audit trail from which ALL aggregate rates are derived.
 """
@@ -32,9 +32,12 @@ AI_GROUPS = (
 )
 
 
+MODE_DUPLICATES = {"base28": 0, "mid32": 4, "max40": 12}
+
+
 def load_designs(mode: str) -> list[dict]:
-    if mode not in ("base28", "max40"):
-        raise ValueError("Choose base28 or max40")
+    if mode not in MODE_DUPLICATES:
+        raise ValueError("Choose base28, mid32 or max40")
     source = json.loads(SOURCE.read_text(encoding="utf-8"))
     frameworks = source["frameworks"]
     if len(frameworks) != 60:
@@ -56,7 +59,7 @@ def load_designs(mode: str) -> list[dict]:
         kim_count = sum(card_by_name(name).is_kimarite for name in base)
         if not MIN_KIMARITE <= kim_count <= MAX_KIMARITE:
             raise ValueError(f"{row['id']}: invalid Kimarite count {kim_count}")
-        row["cards"] = base + (dupes if mode == "max40" else [])
+        row["cards"] = base + dupes[:MODE_DUPLICATES[mode]]
         row["name"] = f"{row['id']} — {row['identity']}"
     return frameworks
 
@@ -264,7 +267,7 @@ def schedule(smoke: bool = False):
 
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("--mode", choices=("base28", "max40"), default="max40")
+    parser.add_argument("--mode", choices=tuple(MODE_DUPLICATES), default="max40")
     parser.add_argument("--seed", type=int, default=20261102)
     parser.add_argument("--repetitions", type=int, default=1)
     parser.add_argument("--shards", type=int, default=1)

@@ -3,7 +3,7 @@ from __future__ import annotations
 from copy import deepcopy
 from dataclasses import dataclass
 
-from .effects import ChoiceRequired, EffectContext, IllegalPlay
+from .effects import ChoiceRequired, DRIVING_FORCE_POWER_THRESHOLD, EffectContext, IllegalPlay
 from .kimarite import satisfied_kimarite
 from .models import BoutState, Card, GripState, Side
 from .playing import play_card
@@ -227,9 +227,9 @@ def _contexts_for_card(
         return [base]
 
     if card.name in {"Driving Force — Power Payoff", "Crushing Pressure — Power Crusher"}:
-        eligible = fighter.power >= 7
+        eligible = fighter.power >= DRIVING_FORCE_POWER_THRESHOLD
         if card.name == "Crushing Pressure — Power Crusher":
-            eligible = eligible and (fighter.power - opponent.power >= 3)
+            eligible = fighter.power >= 7 and (fighter.power - opponent.power >= 3)
         effect_mode = "power_payoff" if card.name == "Driving Force — Power Payoff" else "power_crusher"
         return ([_context_variant(base, mode=effect_mode), _context_variant(base, mode="draw")]
                 if eligible else [_context_variant(base, mode="draw")])

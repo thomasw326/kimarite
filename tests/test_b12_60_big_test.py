@@ -1,4 +1,4 @@
-"""B12 15 AI personalities × four unique decks each, in two physical modes."""
+"""B12 15 AI personalities × four unique decks each, in three physical modes."""
 from collections import Counter
 
 from kimarite.catalog import card_by_name
@@ -22,8 +22,17 @@ def test_all_sixty_28_12_decks_and_exact_original_ai_groups():
         assert card_by_name(a["starting_kimarite"]).is_kimarite
 
 
+def test_mid32_uses_exactly_first_four_reward_copies():
+    for base, mid, full in zip(load_designs("base28"), load_designs("mid32"), load_designs("max40")):
+        assert len(mid["cards"]) == 32
+        assert mid["cards"] == base["cards"] + base["duplicates"][:4]
+        assert mid["cards"] == full["cards"][:32]
+        assert sum(n == 2 for n in Counter(mid["cards"]).values()) == 4
+        assert mid["starting_kimarite"] == base["starting_kimarite"]
+
+
 def test_physical_opening_has_no_phantom_or_missing_copies():
-    for mode in ("base28", "max40"):
+    for mode in ("base28", "mid32", "max40"):
         for entry in load_designs(mode):
             f, origins = make_fighter(entry, 4042, 1)
             assert len(f.draw_pile) + len(f.kimarite_zone) + 1 == len(entry["cards"])
